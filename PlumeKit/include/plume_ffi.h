@@ -32,6 +32,14 @@ char *_Nonnull plume_session_restore(const char *_Nonnull params_json,
 // data: [{"team_id","name","type"}]
 char *_Nonnull plume_list_teams(const PlumeSession *_Nonnull session);
 
+// params: {"team_id"} -> [{"name","serial_number","machine_name","expiration","is_feather"}]
+char *_Nonnull plume_list_certificates(const PlumeSession *_Nonnull session,
+                                       const char *_Nonnull params_json);
+
+// params: {"team_id","serial_number"} -> true. Apps signed with it stop opening.
+char *_Nonnull plume_revoke_certificate(const PlumeSession *_Nonnull session,
+                                        const char *_Nonnull params_json);
+
 // params: {"team_id","bundle_id","app_name","executable_path"?,"device_udid","device_name",
 //          "config_dir","output_dir","allow_certificate_reset"?,"is_refresh"?}
 // data: {"p12_path","profile_path","bundle_id","expiration","new_certificate"}

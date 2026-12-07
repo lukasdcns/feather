@@ -96,6 +96,31 @@ public struct PlumeProvisionResult: Decodable, Sendable {
 public struct PlumeError: LocalizedError, Sendable {
 	public let message: String
 	public var errorDescription: String? { message }
+
+	private static let _limitPrefix = "certificate_limit:"
+
+	/// Set when the account has no certificate left and none could be revoked safely:
+	/// the certificates that exist, so the user can choose one to revoke.
+	public var certificateLimit: [PlumeCertificateInfo]? {
+		guard message.hasPrefix(Self._limitPrefix) else { return nil }
+		let json = Data(message.dropFirst(Self._limitPrefix.count).utf8)
+		let decoder = JSONDecoder()
+		decoder.keyDecodingStrategy = .convertFromSnakeCase
+		return try? decoder.decode([PlumeCertificateInfo].self, from: json)
+	}
+}
+
+public struct PlumeCertificateInfo: Decodable, Sendable, Identifiable {
+	public let name: String
+	public let serialNumber: String
+	/// The Mac's name for Xcode, "AltStore" for AltStore and SideStore, "Feather" for this app.
+	public let machineName: String?
+	/// Unix time.
+	public let expiration: TimeInterval
+	public let isFeather: Bool
+
+	public var id: String { serialNumber }
+	public var expirationDate: Date { Date(timeIntervalSince1970: expiration) }
 }
 
 // MARK: - Client
@@ -165,6 +190,22 @@ public final class PlumeClient: @unchecked Sendable {
 	public func teams() async throws -> [PlumeTeam] {
 		try await Self._run { [self] in
 			try Self._decode(plume_list_teams(_session))
+		}
+	}
+
+	/// The team's development certificates, whatever tool created them.
+	public func certificates(teamId: String) async throws -> [PlumeCertificateInfo] {
+		try await Self._run { [self] in
+			try Self._call(["team_id": teamId]) { json in plume_list_certificates(_session, json) }
+		}
+	}
+
+	/// Revokes a certificate: every app signed with it stops opening.
+	public func revokeCertificate(teamId: String, serialNumber: String) async throws {
+		let _: Bool = try await Self._run { [self] in
+			try Self._call(["team_id": teamId, "serial_number": serialNumber]) { json in
+				plume_revoke_certificate(_session, json)
+			}
 		}
 	}
 

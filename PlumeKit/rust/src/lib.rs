@@ -288,18 +288,7 @@ async fn provision(session: &DeveloperSession, p: ProvisionParams) -> Result<Val
         .await
         .map_err(s)?;
 
-    let allow_reset = p.allow_certificate_reset;
-    let mut on_reset = move || allow_reset;
-    let identity = CertificateIdentity::new_with_session(
-        session,
-        PathBuf::from(&p.config_dir),
-        None,
-        team,
-        true, // export mode: the .p12 has no password
-        Some(&mut on_reset),
-    )
-    .await
-    .map_err(s)?;
+    let identity = certificate_identity(session, &p).await?;
     let p12 = identity
         .p12_data
         .clone()
@@ -417,5 +406,147 @@ mod tests {
         assert!(session.is_null());
         let error = value["error"].as_str().unwrap();
         assert!(error.contains("Authentication"), "unexpected error: {error}");
+    }
+}
+
+// MARK: - Certificate
+
+/// Name sent to Apple with each certificate this app creates. It tells Feather's own
+/// certificates apart from Xcode's (the Mac's name) and AltStore/SideStore's ("AltStore").
+const MACHINE_NAME: &str = "Feather";
+
+/// Prefix of the error returned when the account has no certificate left: the Swift side
+/// parses the JSON list that follows to tell the user which certificates exist.
+const CERTIFICATE_LIMIT: &str = "certificate_limit:";
+
+async fn new_identity(
+    session: &DeveloperSession,
+    config_dir: &str,
+    team: &String,
+) -> Result<CertificateIdentity, plume_core::Error> {
+    // Never let plume_core revoke by itself: it would pick the first certificate of the
+    // list, which may be Xcode's and stop every app signed with it, Feather included.
+    let mut refuse = || false;
+    CertificateIdentity::new_with_session(
+        session,
+        PathBuf::from(config_dir),
+        Some(MACHINE_NAME.to_string()),
+        team,
+        true, // export mode: the .p12 has no password
+        Some(&mut refuse),
+    )
+    .await
+}
+
+/// Gets this app's certificate. When the account has reached its certificate limit, revokes
+/// only certificates Feather created earlier (their key is lost, e.g. after a reinstall),
+/// and only if the user allowed it.
+async fn certificate_identity(
+    session: &DeveloperSession,
+    p: &ProvisionParams,
+) -> Result<CertificateIdentity, String> {
+    let team = &p.team_id;
+    let mut revoked = 0;
+    loop {
+        let error = match new_identity(session, &p.config_dir, team).await {
+            Ok(identity) => return Ok(identity),
+            Err(e) => e.to_string(),
+        };
+        if !error.contains("Certificate reset cancelled") {
+            return Err(error);
+        }
+
+        let certs = session
+            .qh_list_certs(team)
+            .await
+            .map_err(|e| e.to_string())?
+            .certificates;
+        let own = certs
+            .iter()
+            .find(|c| c.machine_name.as_deref() == Some(MACHINE_NAME));
+
+        match own {
+            Some(cert) if p.allow_certificate_reset && revoked < 3 => {
+                session
+                    .qh_revoke_cert(team, &cert.serial_number)
+                    .await
+                    .map_err(|e| e.to_string())?;
+                revoked += 1;
+            }
+            _ => {
+                let list: Vec<Value> = certs
+                    .iter()
+                    .map(|c| cert_json(&c.name, &c.serial_number, c.machine_name.as_deref(), c.expiration_date))
+                    .collect();
+                return Err(format!("{CERTIFICATE_LIMIT}{}", Value::Array(list)));
+            }
+        }
+    }
+}
+
+fn cert_json(name: &str, serial: &str, machine_name: Option<&str>, expiration: plist::Date) -> Value {
+    let expiration = std::time::SystemTime::from(expiration)
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(0);
+    json!({
+        "name": name,
+        "serial_number": serial,
+        "machine_name": machine_name,
+        "expiration": expiration,
+        "is_feather": machine_name == Some(MACHINE_NAME),
+    })
+}
+
+#[derive(Deserialize)]
+struct CertificateParams {
+    team_id: String,
+    serial_number: Option<String>,
+}
+
+/// Lists the team's development certificates, whatever tool created them:
+/// `[{"name","serial_number","machine_name","expiration","is_feather"}]`.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn plume_list_certificates(
+    session: *const PlumeSession,
+    params_json: *const c_char,
+) -> *mut c_char {
+    let Some(session) = (unsafe { session.as_ref() }) else {
+        return err("null session");
+    };
+    let params: CertificateParams = match unsafe { parse(params_json) } {
+        Ok(p) => p,
+        Err(e) => return err(e),
+    };
+    match runtime().block_on(session.inner.qh_list_certs(&params.team_id)) {
+        Ok(res) => ok(Value::Array(
+            res.certificates
+                .iter()
+                .map(|c| cert_json(&c.name, &c.serial_number, c.machine_name.as_deref(), c.expiration_date))
+                .collect(),
+        )),
+        Err(e) => err(e),
+    }
+}
+
+/// Revokes one certificate, chosen by the user. Apps signed with it stop opening.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn plume_revoke_certificate(
+    session: *const PlumeSession,
+    params_json: *const c_char,
+) -> *mut c_char {
+    let Some(session) = (unsafe { session.as_ref() }) else {
+        return err("null session");
+    };
+    let params: CertificateParams = match unsafe { parse(params_json) } {
+        Ok(p) => p,
+        Err(e) => return err(e),
+    };
+    let Some(serial) = params.serial_number else {
+        return err("missing serial_number");
+    };
+    match runtime().block_on(session.inner.qh_revoke_cert(&params.team_id, &serial)) {
+        Ok(_) => ok(Value::Bool(true)),
+        Err(e) => err(e),
     }
 }
