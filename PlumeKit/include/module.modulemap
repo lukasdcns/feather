@@ -1,0 +1,4 @@
+framework module PlumeFFI {
+    umbrella header "plume_ffi.h"
+    export *
+}

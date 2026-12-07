@@ -1,0 +1,33 @@
+[package]
+name = "plume_ffi"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0"
+description = "C API over plume_core (Impactor) for Apple ID sign-in and provisioning in Feather."
+
+[lib]
+# cdylib : shipped as a dynamic framework, because Feather already links idevice as
+# a static Rust library and two static Rust libraries clash on `_rust_eh_personality`.
+crate-type = ["cdylib"]
+
+[dependencies]
+# Pinned to a known commit of claration/Impactor. The `tweaks` feature is required:
+# without it plume_core fails to compile (it re-exports MachO unconditionally).
+plume_core = { git = "https://github.com/claration/Impactor", rev = "2ba32ea43246bd4db0265eb3120d3c72e39f5b22", features = ["tweaks"] }
+tokio = { version = "1.43", features = ["rt-multi-thread"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+plist = "1.8"
+libc = "0.2"
+rustls = { version = "0.23", default-features = false, features = ["std", "tls12", "ring"] }
+
+[patch.crates-io]
+# Same patched apple-codesign as Impactor uses.
+apple-codesign = { git = "https://github.com/claration/Impactor", rev = "2ba32ea43246bd4db0265eb3120d3c72e39f5b22" }
+
+[profile.release]
+lto = true
+opt-level = "s"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
