@@ -20,6 +20,7 @@
 		3371F7322DA9ECDD00281AC6 /* Zip in Frameworks */ = {isa = PBXBuildFile; productRef = 3371F7312DA9ECDD00281AC6 /* Zip */; };
 		33CF13392DB5ACFB0021D4C5 /* SWCompression in Frameworks */ = {isa = PBXBuildFile; productRef = 33CF13382DB5ACFB0021D4C5 /* SWCompression */; };
 		570920BE2F98A4F0008C4A83 /* Feather.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = 570920BD2F98A4F0008C4A83 /* Feather.xcconfig */; };
+		5A1E000100000000000000A1 /* PlumeKit in Frameworks */ = {isa = PBXBuildFile; platformFilter = ios; productRef = 5A1E000100000000000000A3 /* PlumeKit */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -77,6 +78,7 @@
 				330F69032DC03DF500D8C35D /* NimbleViews in Frameworks */,
 				3305BBAC2DB8944200660D45 /* Vapor in Frameworks */,
 				3346F83B2DC6C6D100C7D508 /* NukeUI in Frameworks */,
+				5A1E000100000000000000A1 /* PlumeKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -140,6 +142,7 @@
 				3346F8482DC6D64800C7D508 /* NimbleJSON */,
 				33693A072DC8BF5B00730215 /* AltSourceKit */,
 				3349E7662DEFB46F00E317ED /* IDeviceSwift */,
+				5A1E000100000000000000A3 /* PlumeKit */,
 			);
 			productName = Feather;
 			productReference = 3379C1B92DA869A1004372DA /* Feather.app */;
@@ -191,6 +194,7 @@
 				3346F8372DC6C68300C7D508 /* XCRemoteSwiftPackageReference "Nuke" */,
 				33693A062DC8BF5B00730215 /* XCLocalSwiftPackageReference "AltSourceKit" */,
 				3349E7652DEFB46F00E317ED /* XCLocalSwiftPackageReference "IDeviceKitten" */,
+				5A1E000100000000000000A2 /* XCLocalSwiftPackageReference "PlumeKit" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 3379C1BA2DA869A1004372DA /* Products */;
@@ -516,6 +520,10 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Zsign;
 		};
+		5A1E000100000000000000A2 /* XCLocalSwiftPackageReference "PlumeKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = PlumeKit;
+		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
@@ -605,6 +613,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 33CF13372DB5ACFB0021D4C5 /* XCRemoteSwiftPackageReference "SWCompression" */;
 			productName = SWCompression;
+		};
+		5A1E000100000000000000A3 /* PlumeKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5A1E000100000000000000A2 /* XCLocalSwiftPackageReference "PlumeKit" */;
+			productName = PlumeKit;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

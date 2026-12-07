@@ -22,6 +22,10 @@ struct SigningView: View {
 	@State private var _isSigning = false
 	@State private var _selectedPhoto: PhotosPickerItem? = nil
 	@State var appIcon: UIImage?
+	#if !targetEnvironment(macCatalyst)
+	@StateObject private var _appleAccount = AppleAccountManager.shared
+	@State private var _useAppleID = AppleAccountManager.shared.isSignedIn
+	#endif
 	
 	// MARK: Fetch
 	@FetchRequest(
@@ -192,6 +196,30 @@ extension SigningView {
 	@ViewBuilder
 	private func _cert() -> some View {
 		NBSection(.localized("Signing")) {
+			#if !targetEnvironment(macCatalyst)
+			if _appleAccount.isSignedIn {
+				Toggle(.localized("Sign with Apple ID"), isOn: $_useAppleID)
+			}
+			if _appleAccount.isSignedIn && _useAppleID {
+				LabeledContent(
+					.localized("Certificate"),
+					value: _appleAccount.email ?? ""
+				)
+				Text(verbatim: String.localized("Identifier") + ": " + _appleAccount.bundleIdentifier(for: _temporaryOptions.appIdentifier ?? app.identifier ?? ""))
+					.font(.footnote)
+					.foregroundStyle(.secondary)
+			} else {
+				_certPicker()
+			}
+			#else
+			_certPicker()
+			#endif
+		}
+	}
+
+	@ViewBuilder
+	private func _certPicker() -> some View {
+		Group {
 			if let cert = _selectedCert() {
 				NavigationLink {
 					CertificatesView(selectedCert: $_temporaryCertificate)
@@ -264,6 +292,13 @@ extension SigningView {
 // MARK: - Extension: View (import)
 extension SigningView {
 	private func _start() {
+		#if !targetEnvironment(macCatalyst)
+		if _appleAccount.isSignedIn && _useAppleID {
+			_startWithAppleID()
+			return
+		}
+		#endif
+
 		guard
 			_selectedCert() != nil || _temporaryOptions.signingOption != .default
 		else {
@@ -278,12 +313,53 @@ extension SigningView {
 		let generator = UIImpactFeedbackGenerator(style: .light)
 		generator.impactOccurred()
 		_isSigning = true
-		
+		_sign(using: _temporaryOptions, certificate: _selectedCert())
+	}
+
+	#if !targetEnvironment(macCatalyst)
+	/// Gets a certificate for this app from Apple, then signs with it.
+	private func _startWithAppleID() {
+		guard let baseIdentifier = _temporaryOptions.appIdentifier ?? app.identifier else { return }
+
+		UIImpactFeedbackGenerator(style: .light).impactOccurred()
+		_isSigning = true
+
+		let bundleIdentifier = _appleAccount.bundleIdentifier(for: baseIdentifier)
+		let appName = _temporaryOptions.appName ?? app.name ?? baseIdentifier
+
+		Task {
+			do {
+				let certificate = try await _appleAccount.certificate(
+					for: app,
+					bundleIdentifier: bundleIdentifier,
+					appName: appName
+				)
+				var options = _temporaryOptions
+				options.appIdentifier = bundleIdentifier
+				options.signingOption = .default
+				// One profile covers only the main app: extensions would need their own
+				// App IDs (10 a week on a free account) and break the install otherwise.
+				options.removeFiles += ["PlugIns", "Extensions"]
+				// Signing alone leaves the app in the library: go straight to installing it.
+				options.post_installAppAfterSigned = true
+				_sign(using: options, certificate: certificate)
+			} catch {
+				_isSigning = false
+				UIAlertController.showAlertWithOk(
+					title: .localized("Apple ID"),
+					message: error.localizedDescription
+				)
+			}
+		}
+	}
+	#endif
+
+	private func _sign(using options: Options, certificate: CertificatePair?) {
 		FR.signPackageFile(
 			app,
-			using: _temporaryOptions,
+			using: options,
 			icon: appIcon,
-			certificate: _selectedCert()
+			certificate: certificate
 		) { error in
 			if let error {
 				let ok = UIAlertAction(title: .localized("Dismiss"), style: .cancel) { _ in
@@ -297,13 +373,13 @@ extension SigningView {
 				)
 			} else {
 				if
-					_temporaryOptions.post_deleteAppAfterSigned,
+					options.post_deleteAppAfterSigned,
 					!app.isSigned
 				{
 					Storage.shared.deleteApp(for: app)
 				}
 				
-				if _temporaryOptions.post_installAppAfterSigned {
+				if options.post_installAppAfterSigned {
 					DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
 						NotificationCenter.default.post(name: Notification.Name("Feather.installApp"), object: nil)
 					}

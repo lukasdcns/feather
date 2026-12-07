@@ -2956,6 +2956,12 @@
             "state" : "translated",
             "value" : "证书"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Certificat"
+          }
         }
       }
     },
@@ -6379,6 +6385,12 @@
             "state" : "translated",
             "value" : "错误"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erreur"
+          }
         }
       }
     },
@@ -6787,6 +6799,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "过期于"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expire le"
           }
         }
       }
@@ -21894,6 +21912,584 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "配对文件不可用并且与设备不匹配，请导入可用的的配置文件。"
+          }
+        }
+      }
+    },
+    "Apple ID" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple ID"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identifiant Apple"
+          }
+        }
+      }
+    },
+    "Email" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Email"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-mail"
+          }
+        }
+      }
+    },
+    "Sign In" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign In"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se connecter"
+          }
+        }
+      }
+    },
+    "Sign Out" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign Out"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se déconnecter"
+          }
+        }
+      }
+    },
+    "Account" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Account"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compte"
+          }
+        }
+      }
+    },
+    "Team" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Team"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Équipe"
+          }
+        }
+      }
+    },
+    "Code" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code"
+          }
+        }
+      }
+    },
+    "Verify" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verify"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifier"
+          }
+        }
+      }
+    },
+    "Send by SMS" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send by SMS"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recevoir par SMS"
+          }
+        }
+      }
+    },
+    "Verification Code" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verification Code"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code de validation"
+          }
+        }
+      }
+    },
+    "Allow Certificate Reset" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow Certificate Reset"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoriser la révocation"
+          }
+        }
+      }
+    },
+    "Sign with Apple ID" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign with Apple ID"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signer avec l'identifiant Apple"
+          }
+        }
+      }
+    },
+    "Enter the code sent by SMS." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter the code sent by SMS."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisis le code reçu par SMS."
+          }
+        }
+      }
+    },
+    "Enter the code shown on your other Apple devices." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter the code shown on your other Apple devices."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisis le code affiché sur tes autres appareils Apple."
+          }
+        }
+      }
+    },
+    "A free Apple ID works. Feather creates a certificate for each app you sign, valid 7 days. Your password is sent only to Apple and is never stored." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A free Apple ID works. Feather creates a certificate for each app you sign, valid 7 days. Your password is sent only to Apple and is never stored."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un identifiant Apple gratuit suffit. Feather crée un certificat pour chaque app que tu signes, valable 7 jours. Ton mot de passe est envoyé uniquement à Apple et n'est jamais enregistré."
+          }
+        }
+      }
+    },
+    "Sign in with your Apple ID in Settings first." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in with your Apple ID in Settings first."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connecte-toi d'abord avec ton identifiant Apple dans les Réglages."
+          }
+        }
+      }
+    },
+    "Your Apple ID session expired. Sign in again in Settings." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your Apple ID session expired. Sign in again in Settings."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ta session Apple a expiré. Reconnecte-toi dans les Réglages."
+          }
+        }
+      }
+    },
+    "This Apple ID has no developer team." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This Apple ID has no developer team."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet identifiant Apple n'a pas d'équipe de développement."
+          }
+        }
+      }
+    },
+    "The certificate could not be saved." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The certificate could not be saved."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le certificat n'a pas pu être enregistré."
+          }
+        }
+      }
+    },
+    "Your Apple ID has no certificate left. Existing certificates:" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your Apple ID has no certificate left. Existing certificates:"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ton identifiant Apple n'a plus de certificat disponible. Certificats existants :"
+          }
+        }
+      }
+    },
+    "Turn on Allow Certificate Reset in Settings, Apple ID: Feather will revoke only its own old certificate." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn on Allow Certificate Reset in Settings, Apple ID: Feather will revoke only its own old certificate."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Active « Autoriser la révocation » dans Réglages, Identifiant Apple : Feather révoquera uniquement son ancien certificat."
+          }
+        }
+      }
+    },
+    "Feather only revokes its own old certificates, never Xcode's or another tool's. Apps signed with a revoked certificate stop opening." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feather only revokes its own old certificates, never Xcode's or another tool's. Apps signed with a revoked certificate stop opening."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feather révoque uniquement ses propres anciens certificats, jamais ceux d'Xcode ou d'un autre outil. Les apps signées avec un certificat révoqué ne s'ouvrent plus."
+          }
+        }
+      }
+    },
+    "None of them belongs to Feather, so Feather revokes nothing by itself. In Settings, Apple ID, Account Certificates, revoke one you no longer use." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None of them belongs to Feather, so Feather revokes nothing by itself. In Settings, Apple ID, Account Certificates, revoke one you no longer use."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun n'appartient à Feather, donc Feather ne révoque rien de lui-même. Dans Réglages, Identifiant Apple, Certificats du compte, révoque celui que tu n'utilises plus."
+          }
+        }
+      }
+    },
+    "Account Certificates" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Account Certificates"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Certificats du compte"
+          }
+        }
+      }
+    },
+    "Revoke" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revoke"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Révoquer"
+          }
+        }
+      }
+    },
+    "Swipe a certificate to revoke it. Apps signed with it stop opening. Keep the one named after your Mac: Xcode signed Feather with it." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Swipe a certificate to revoke it. Apps signed with it stop opening. Keep the one named after your Mac: Xcode signed Feather with it."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Balaie un certificat vers la gauche pour le révoquer. Les apps signées avec ne s'ouvrent plus. Garde celui qui porte le nom de ton Mac : Xcode a signé Feather avec."
+          }
+        }
+      }
+    },
+    "Revoke this certificate?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revoke this certificate?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Révoquer ce certificat ?"
+          }
+        }
+      }
+    },
+    "Apps signed with this certificate, by any tool, stop opening. This cannot be undone." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apps signed with this certificate, by any tool, stop opening. This cannot be undone."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les apps signées avec ce certificat, quel que soit l'outil, ne s'ouvriront plus. C'est irréversible."
+          }
+        }
+      }
+    },
+    "Feather could not read the iPhone UDID. Turn on LocalDevVPN, check the pairing file in Settings, Installation, then try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feather could not read the iPhone UDID. Turn on LocalDevVPN, check the pairing file in Settings, Installation, then try again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feather n'a pas pu lire l'UDID de l'iPhone. Active LocalDevVPN, vérifie le fichier de jumelage dans Réglages, Installation, puis réessaie."
+          }
+        }
+      }
+    },
+    "No pairing file. Import one in Settings, Installation." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No pairing file. Import one in Settings, Installation."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun fichier de jumelage. Importe-le dans Réglages, Installation."
+          }
+        }
+      }
+    },
+    "This pairing file is the old kind. From iOS 17.4, generate a remote pairing file in Impactor (Utilities, remote pairing on), then import it in Settings, Installation." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This pairing file is the old kind. From iOS 17.4, generate a remote pairing file in Impactor (Utilities, remote pairing on), then import it in Settings, Installation."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce fichier de jumelage est de l'ancien type. Depuis iOS 17.4, génère un fichier « remote pairing » dans Impactor (Utilitaires, option remote pairing activée), puis importe-le dans Réglages, Installation."
+          }
+        }
+      }
+    },
+    "Feather cannot reach the iPhone. Open LocalDevVPN, turn the VPN on, then try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feather cannot reach the iPhone. Open LocalDevVPN, turn the VPN on, then try again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feather n'arrive pas à joindre l'iPhone. Ouvre LocalDevVPN, active le VPN, puis réessaie."
+          }
+        }
+      }
+    },
+    "The installation failed." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The installation failed."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'installation a échoué."
+          }
+        }
+      }
+    },
+    "iOS rejected the app's signature." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS rejected the app's signature."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS a refusé la signature de l'app."
           }
         }
       }

@@ -68,6 +68,11 @@ struct SettingsView: View {
 					NavigationLink(destination: CertificatesView()) {
 						Label(.localized("Certificates"), systemImage: "checkmark.seal")
 					}
+					#if !targetEnvironment(macCatalyst)
+					NavigationLink(destination: AppleAccountView()) {
+						Label(.localized("Apple ID"), systemImage: "person.crop.circle")
+					}
+					#endif
                  
 				} footer: {
 					Text(.localized("Add and manage certificates used for signing applications."))

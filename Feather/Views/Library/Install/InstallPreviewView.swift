@@ -169,6 +169,15 @@ struct InstallPreviewView: View {
 							}
 						}
 					} else if await _installationMethod == 1 {
+						if let problem = DevicePairing.problem {
+							throw InstallProblem(message: problem)
+						}
+						// IDeviceKit leaves this flag set after a failed tunnel attempt, then
+						// reports a missing RSD adapter forever: clear it before each install.
+						if HeartbeatManager.shared.isRsd {
+							HeartbeatManager.shared.isRestartInProgress = false
+							RemotePairingPort.apply()
+						}
 						let handler = await InstallationProxy(viewModel: viewModel)
 						try await handler.install(at: packageUrl, suspend: app.identifier == Bundle.main.bundleIdentifier!)
 					}
@@ -191,10 +200,12 @@ struct InstallPreviewView: View {
 			} catch {
 				await progressTask?.cancel()
 				
+				// May probe the tunnel: build the message off the main thread.
+				let message = InstallProblem.explain(error, app: app)
 				await MainActor.run {
 					UIAlertController.showAlertWithOk(
 						title: .localized("Install"),
-						message: String(describing: error),
+						message: message,
 						action: {
 							HeartbeatManager.shared.start(true)
 							dismiss()
@@ -245,5 +256,38 @@ struct InstallPreviewView: View {
 
 	private func _normalizeInstallProgress(_ rawProgress: Double) -> Double {
 		min(1.0, max(0.0, (rawProgress - 0.6) / 0.3))
+	}
+}
+
+// MARK: - Install errors
+/// Turns installation errors into something a user can act on.
+struct InstallProblem: LocalizedError {
+	let message: String
+	var errorDescription: String? { message }
+
+	static func explain(_ error: Error, app: AppInfoPresentable) -> String {
+		if let problem = error as? InstallProblem {
+			return problem.message
+		}
+		let raw = String(describing: error)
+		let deviceUnreachable = [
+			"Missing Pairing",
+			"Cannot find RSD adapter",
+			"Cannot find RSD handshake",
+			"Cannot find TCP provider",
+			"Cannot connect to AFC",
+		]
+		if deviceUnreachable.contains(where: raw.contains) {
+			var message = String.localized("Feather cannot reach the iPhone. Open LocalDevVPN, turn the VPN on, then try again.")
+				+ "\n\n" + raw
+			if HeartbeatManager.shared.isRsd, let cause = DevicePairing.tunnelError() {
+				message += "\n" + cause + "\n" + RemotePairingPort.lastDiagnostic
+			}
+			return message
+		}
+		if raw.contains("ApplicationVerificationFailed") {
+			return .localized("iOS rejected the app's signature.") + "\n\n" + raw + "\n\n" + SignedAppCheck.report(for: app)
+		}
+		return .localized("The installation failed.") + "\n\n" + raw
 	}
 }
