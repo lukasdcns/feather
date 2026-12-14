@@ -187,6 +187,7 @@ extension ResetView {
 		if !resetAll { UserDefaults.standard.set(0, forKey: "feather.selectedCert") }
 		Storage.shared.clearContext(request: CertificatePair.fetchRequest())
 		try? FileManager.default.removeFileIfNeeded(at: FileManager.default.certificates)
+		try? FileManager.default.removeFileIfNeeded(at: FileManager.default.secureCertificates)
 	}
 	
 	static func resetUserDefaults() {

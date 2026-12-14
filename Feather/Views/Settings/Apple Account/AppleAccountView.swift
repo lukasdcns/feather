@@ -13,6 +13,7 @@ import PlumeKit
 // MARK: - View
 struct AppleAccountView: View {
 	@StateObject private var _account = AppleAccountManager.shared
+	@StateObject private var _renewal = SelfRenewal.shared
 
 	@State private var _email = ""
 	@State private var _password = ""
@@ -22,6 +23,7 @@ struct AppleAccountView: View {
 	// MARK: Body
 	var body: some View {
 		Form {
+			_featherSection()
 			if _account.isSignedIn {
 				_signedIn()
 			} else {
@@ -29,6 +31,25 @@ struct AppleAccountView: View {
 			}
 		}
 		.navigationTitle(.localized("Apple ID"))
+		.onAppear {
+			_renewal.reload()
+			if _account.isSignedIn {
+				_renewal.setUpReminder()
+			}
+		}
+		.onChange(of: _account.isSignedIn) { signedIn in
+			if signedIn {
+				_renewal.setUpReminder()
+			}
+		}
+		.alert(
+			.localized("Renew Feather"),
+			isPresented: Binding(get: { _renewal.errorMessage != nil }, set: { if !$0 { _renewal.errorMessage = nil } })
+		) {
+			Button(.localized("OK"), role: .cancel) { }
+		} message: {
+			Text(_renewal.errorMessage ?? "")
+		}
 		.sheet(isPresented: Binding(
 			get: { _account.pendingTwoFactor != nil },
 			// The sheet cannot be swiped away: it closes only through answerTwoFactor.
@@ -51,6 +72,56 @@ struct AppleAccountView: View {
 
 // MARK: - Extension: View
 extension AppleAccountView {
+	@ViewBuilder
+	private func _featherSection() -> some View {
+		NBSection("Feather") {
+			LabeledContent(
+				.localized("Expires"),
+				value: _renewal.expiration?.formatted(date: .abbreviated, time: .shortened) ?? .localized("Unknown")
+			)
+			if let expiration = _renewal.expiration {
+				LabeledContent(.localized("Time Left"), value: Self._timeLeft(until: expiration))
+			}
+			Button {
+				_renewal.renew()
+			} label: {
+				HStack {
+					Text(_renewalTitle)
+					if _renewal.isRenewing {
+						Spacer()
+						ProgressView()
+					}
+				}
+			}
+			.disabled(_renewal.expiration == nil || _renewal.isRenewing)
+		} footer: {
+			VStack(alignment: .leading, spacing: 6) {
+				Text(.localized("Feather signs a new copy of itself with your Apple ID and installs it over this one. Keep LocalDevVPN on. Your apps, certificates and sign-in stay. Renew before it expires: an expired Feather can only be installed again with Xcode."))
+				if _renewal.remindersAllowed == false {
+					Text(.localized("Reminder off: allow notifications for Feather in the Settings app to be reminded a day before it expires."))
+				}
+			}
+		}
+	}
+
+	private var _renewalTitle: String {
+		switch _renewal.step {
+		case .idle: .localized("Renew Feather")
+		case .certificate: .localized("Getting a certificate…")
+		case .signing: .localized("Signing…")
+		case .installing: .localized("Installing…")
+		}
+	}
+
+	private static func _timeLeft(until date: Date) -> String {
+		let interval = date.timeIntervalSinceNow
+		guard interval > 0 else { return .localized("Expired") }
+		let formatter = DateComponentsFormatter()
+		formatter.allowedUnits = interval >= 24 * 60 * 60 ? [.day, .hour] : [.hour, .minute]
+		formatter.unitsStyle = .full
+		return formatter.string(from: interval) ?? ""
+	}
+
 	@ViewBuilder
 	private func _signInForm() -> some View {
 		NBSection(.localized("Apple ID")) {

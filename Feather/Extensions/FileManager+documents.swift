@@ -5,7 +5,7 @@
 //  Created by samara on 11.04.2025.
 //
 
-import Foundation.NSFileManager
+import Foundation
 
 extension FileManager {
 	/// Gives apps Signed directory
@@ -40,5 +40,37 @@ extension FileManager {
 	/// Gives apps Certificates directory with a UUID appending path
 	func certificates(_ uuid: String) -> URL {
 		certificates.appendingPathComponent(uuid)
+	}
+	
+	/// Certificates provisioned with the Apple ID: in Application Support, outside the
+	/// `Documents` folder that file sharing exposes. Their p12 has no password.
+	var secureCertificates: URL {
+		URL.applicationSupportDirectory.appendingPathComponent("Certificates")
+	}
+	/// Gives the secure Certificates directory with a UUID appending path
+	func secureCertificates(_ uuid: String) -> URL {
+		secureCertificates.appendingPathComponent(uuid)
+	}
+	
+	/// Creates the secure directory for `uuid`, readable only while the device is unlocked.
+	func createSecureCertificateDirectory(_ uuid: String) throws -> URL {
+		let directory = secureCertificates(uuid)
+		try createDirectory(
+			at: directory,
+			withIntermediateDirectories: true,
+			attributes: [.protectionKey: FileProtectionType.complete]
+		)
+		try protectCompletely(secureCertificates)
+		return directory
+	}
+	
+	/// Sets `FileProtectionType.complete` on `url` and, for a directory, on everything inside it.
+	func protectCompletely(_ url: URL) throws {
+		let attributes: [FileAttributeKey: Any] = [.protectionKey: FileProtectionType.complete]
+		try setAttributes(attributes, ofItemAtPath: url.path)
+		guard let enumerator = enumerator(at: url, includingPropertiesForKeys: nil) else { return }
+		for case let item as URL in enumerator {
+			try setAttributes(attributes, ofItemAtPath: item.path)
+		}
 	}
 }

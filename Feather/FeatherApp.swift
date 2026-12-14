@@ -9,6 +9,8 @@ import SwiftUI
 import Nuke
 import IDeviceSwift
 import OSLog
+import NimbleViews
+import UserNotifications
 
 @main
 struct FeatherApp: App {
@@ -18,6 +20,8 @@ struct FeatherApp: App {
 	
 	@StateObject var downloadManager = DownloadManager.shared
 	let storage = Storage.shared
+	/// Opened by feather://apple-account, the renewal reminder's link.
+	@State private var _isShowingAppleAccount = false
 	
 	var body: some Scene {
 		WindowGroup {
@@ -27,6 +31,13 @@ struct FeatherApp: App {
 				VariedTabbarView()
 					.environment(\.managedObjectContext, storage.context)
 					.onOpenURL(perform: _handleURL)
+					#if !targetEnvironment(macCatalyst)
+					.sheet(isPresented: $_isShowingAppleAccount) {
+						NBNavigationView(.localized("Apple ID")) {
+							AppleAccountView()
+						}
+					}
+					#endif
 					.transition(.move(edge: .top).combined(with: .opacity))
 			}
 			.animation(.smooth, value: downloadManager.manualDownloads.description)
@@ -51,6 +62,11 @@ struct FeatherApp: App {
 	
 	private func _handleURL(_ url: URL) {
 		if url.scheme == "feather" {
+			/// feather://apple-account
+			if url.host == "apple-account" {
+				_isShowingAppleAccount = true
+				return
+			}
 			/// feather://import-certificate?p12=<base64>&mobileprovision=<base64>&password=<base64>
 			if url.host == "import-certificate" {
 				guard
@@ -160,6 +176,11 @@ class AppDelegate: NSObject, UIApplicationDelegate {
 		_createDocumentsDirectories()
 		ResetView.clearWorkCache()
 		_addDefaultCertificates()
+		Storage.shared.migrateProvisionedCertificates()
+		#if !targetEnvironment(macCatalyst)
+		UNUserNotificationCenter.current().delegate = self
+		SelfRenewal.shared.launch()
+		#endif
 		return true
 	}
 	
@@ -252,4 +273,33 @@ class AppDelegate: NSObject, UIApplicationDelegate {
 		}
 	}
 
+}
+
+// MARK: - Notifications
+extension AppDelegate: UNUserNotificationCenterDelegate {
+	/// Shows the renewal reminder even when Feather is open.
+	func userNotificationCenter(
+		_ center: UNUserNotificationCenter,
+		willPresent notification: UNNotification,
+		withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
+	) {
+		completionHandler([.banner, .sound])
+	}
+
+	/// A tapped notification opens the link it carries, such as feather://apple-account.
+	func userNotificationCenter(
+		_ center: UNUserNotificationCenter,
+		didReceive response: UNNotificationResponse,
+		withCompletionHandler completionHandler: @escaping () -> Void
+	) {
+		if
+			let link = response.notification.request.content.userInfo["url"] as? String,
+			let url = URL(string: link)
+		{
+			DispatchQueue.main.async {
+				UIApplication.shared.open(url)
+			}
+		}
+		completionHandler()
+	}
 }

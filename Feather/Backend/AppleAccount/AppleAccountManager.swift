@@ -168,11 +168,13 @@ final class AppleAccountManager: ObservableObject {
 	}
 
 	/// Returns a certificate valid for `bundleIdentifier` on this device: the one made
-	/// earlier if it has more than a day left, otherwise a new one from Apple.
+	/// earlier if it has more than `minimumValidity` left (a day by default), otherwise
+	/// a new one from Apple.
 	func certificate(
 		for app: AppInfoPresentable,
 		bundleIdentifier: String,
-		appName: String
+		appName: String,
+		minimumValidity: TimeInterval = 24 * 60 * 60
 	) async throws -> CertificatePair {
 		guard let teamID else { throw AppleAccountError.notSignedIn }
 
@@ -184,7 +186,7 @@ final class AppleAccountManager: ObservableObject {
 			let existing,
 			!existing.revoked,
 			let expiration = existing.expiration,
-			expiration > Date().addingTimeInterval(24 * 60 * 60)
+			expiration > Date().addingTimeInterval(minimumValidity)
 		{
 			return existing
 		}
@@ -230,13 +232,14 @@ final class AppleAccountManager: ObservableObject {
 		return pair
 	}
 
-	/// Copies the provisioned files into Feather's certificate storage.
+	/// Copies the provisioned files into Feather's secure certificate storage.
 	private func _importCertificate(_ result: PlumeProvisionResult, nickname: String) throws -> CertificatePair {
 		let uuid = UUID().uuidString
-		let directory = FileManager.default.certificates(uuid)
-		try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+		// The p12 has no password: keep it out of Documents (file sharing), protected at rest.
+		let directory = try FileManager.default.createSecureCertificateDirectory(uuid)
 		try FileManager.default.copyItem(at: result.certificateURL, to: directory.appendingPathComponent("certificate.p12"))
 		try FileManager.default.copyItem(at: result.profileURL, to: directory.appendingPathComponent("profile.mobileprovision"))
+		try FileManager.default.protectCompletely(directory)
 
 		let decoded = CertificateReader(directory.appendingPathComponent("profile.mobileprovision")).decoded
 

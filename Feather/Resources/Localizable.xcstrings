@@ -6717,6 +6717,12 @@
             "state" : "translated",
             "value" : "已过期"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expiré"
+          }
         }
       }
     },
@@ -22490,6 +22496,312 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "iOS a refusé la signature de l'app."
+          }
+        }
+      }
+    },
+    "Time Left" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time Left"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temps restant"
+          }
+        }
+      }
+    },
+    "Renew Feather" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renew Feather"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renouveler Feather"
+          }
+        }
+      }
+    },
+    "Getting a certificate…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Getting a certificate…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obtention d'un certificat…"
+          }
+        }
+      }
+    },
+    "Signing…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signing…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signature…"
+          }
+        }
+      }
+    },
+    "Installing…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installing…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installation…"
+          }
+        }
+      }
+    },
+    "Feather signs a new copy of itself with your Apple ID and installs it over this one. Keep LocalDevVPN on. Your apps, certificates and sign-in stay. Renew before it expires: an expired Feather can only be installed again with Xcode." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feather signs a new copy of itself with your Apple ID and installs it over this one. Keep LocalDevVPN on. Your apps, certificates and sign-in stay. Renew before it expires: an expired Feather can only be installed again with Xcode."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feather signe une nouvelle copie de lui-même avec ton identifiant Apple et l'installe par-dessus celle-ci. Garde LocalDevVPN activé. Tes apps, certificats et ta connexion sont conservés. Renouvelle avant l'expiration : un Feather expiré ne peut être réinstallé qu'avec Xcode."
+          }
+        }
+      }
+    },
+    "Reminder off: allow notifications for Feather in the Settings app to be reminded a day before it expires." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reminder off: allow notifications for Feather in the Settings app to be reminded a day before it expires."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rappel désactivé : autorise les notifications de Feather dans l'app Réglages pour être prévenu la veille de l'expiration."
+          }
+        }
+      }
+    },
+    "Sign in with your Apple ID first." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in with your Apple ID first."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connecte-toi d'abord avec ton identifiant Apple."
+          }
+        }
+      }
+    },
+    "Renewing Feather needs the IDevice installation method and LocalDevVPN. Choose it in Settings, Installation." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renewing Feather needs the IDevice installation method and LocalDevVPN. Choose it in Settings, Installation."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le renouvellement de Feather nécessite la méthode d'installation IDevice et LocalDevVPN. Choisis-la dans Réglages, Installation."
+          }
+        }
+      }
+    },
+    "Feather has no provisioning profile, so it cannot renew itself. Install it again with Xcode." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feather has no provisioning profile, so it cannot renew itself. Install it again with Xcode."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feather n'a pas de profil de provisionnement, il ne peut donc pas se renouveler. Réinstalle-le avec Xcode."
+          }
+        }
+      }
+    },
+    "Feather was signed by team %@. Select this team in your Apple ID account, otherwise Feather cannot keep its identifier." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feather was signed by team %@. Select this team in your Apple ID account, otherwise Feather cannot keep its identifier."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feather a été signé par l'équipe %@. Sélectionne cette équipe dans ton compte Apple, sinon Feather ne peut pas garder son identifiant."
+          }
+        }
+      }
+    },
+    "Feather expires soon" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feather expires soon"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feather expire bientôt"
+          }
+        }
+      }
+    },
+    "Open Feather and renew it before it expires, otherwise you will need Xcode to install it again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Feather and renew it before it expires, otherwise you will need Xcode to install it again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre Feather et renouvelle-le avant qu'il expire, sinon il faudra Xcode pour le réinstaller."
+          }
+        }
+      }
+    },
+    "bonjour: browse error %lld (Local Network access denied?)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bonjour: browse error %lld (Local Network access denied?)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bonjour : erreur de recherche %lld (accès au réseau local refusé ?)"
+          }
+        }
+      }
+    },
+    "bonjour: no verified announcement (%lld seen, ports [%@]), fallback %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bonjour: no verified announcement (%lld seen, ports [%@]), fallback %lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bonjour : aucune annonce vérifiée (%lld vue(s), ports [%@]), repli %lld"
+          }
+        }
+      }
+    },
+    "bonjour: %lld verified announcement(s), ports [%@]" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bonjour: %lld verified announcement(s), ports [%@]"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bonjour : %lld annonce(s) vérifiée(s), ports [%@]"
+          }
+        }
+      }
+    },
+    "The device behind the tunnel does not match the pairing file. Check that LocalDevVPN is connected and that the pairing file belongs to this device." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The device behind the tunnel does not match the pairing file. Check that LocalDevVPN is connected and that the pairing file belongs to this device."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'appareil derrière le tunnel ne correspond pas au pairing file. Vérifie que LocalDevVPN est connecté et que le pairing file appartient à cet appareil."
+          }
+        }
+      }
+    },
+    "A free Apple account allows 3 apps signed with it on this iPhone, Feather included. Delete one of these apps from the Home Screen, then try again:" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A free Apple account allows 3 apps signed with it on this iPhone, Feather included. Delete one of these apps from the Home Screen, then try again:"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un compte Apple gratuit permet 3 apps signées avec lui sur cet iPhone, Feather compris. Supprime une de ces apps de l'écran d'accueil, puis réessaie :"
           }
         }
       }

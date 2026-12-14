@@ -6,6 +6,7 @@
 //
 
 import CoreData
+import OSLog
 import UIKit.UIImpactFeedbackGenerator
 import Zsign
 
@@ -102,7 +103,41 @@ extension Storage {
 			return nil
 		}
 		
+		// Provisioned certificates live in the secure directory, imported ones in Documents.
+		let secure = FileManager.default.secureCertificates(uuid)
+		if FileManager.default.fileExists(atPath: secure.path) {
+			return secure
+		}
 		return FileManager.default.certificates(uuid)
+	}
+	
+	/// Moves certificates provisioned with the Apple ID out of `Documents/Certificates`
+	/// (exposed by file sharing) into the secure directory. Imported certificates stay.
+	func migrateProvisionedCertificates() {
+		let fileManager = FileManager.default
+		for cert in getAllCertificates() {
+			guard
+				let uuid = cert.uuid,
+				cert.nickname?.contains(" (Apple ID)") == true
+			else { continue }
+			
+			let legacy = fileManager.certificates(uuid)
+			let secure = fileManager.secureCertificates(uuid)
+			guard fileManager.fileExists(atPath: legacy.path) else { continue }
+			
+			do {
+				if fileManager.fileExists(atPath: secure.path) {
+					try fileManager.removeItem(at: legacy)
+					continue
+				}
+				try fileManager.createDirectoryIfNeeded(at: fileManager.secureCertificates)
+				try fileManager.moveItem(at: legacy, to: secure)
+				try fileManager.protectCompletely(secure)
+				try fileManager.protectCompletely(fileManager.secureCertificates)
+			} catch {
+				Logger.misc.error("Certificate migration failed for \(uuid): \(error.localizedDescription)")
+			}
+		}
 	}
 	
 	func getAllCertificates() -> [CertificatePair] {

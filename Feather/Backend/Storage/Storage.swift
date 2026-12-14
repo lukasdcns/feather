@@ -85,6 +85,7 @@ final class Storage: ObservableObject {
 		try? FileManager.default.removeFileIfNeeded(at: FileManager.default.signed)
 		try? FileManager.default.removeFileIfNeeded(at: FileManager.default.unsigned)
 		try? FileManager.default.removeFileIfNeeded(at: FileManager.default.certificates)
+		try? FileManager.default.removeFileIfNeeded(at: FileManager.default.secureCertificates)
 		UserDefaults.standard.set(0, forKey: "feather.selectedCert")
 	}
 }

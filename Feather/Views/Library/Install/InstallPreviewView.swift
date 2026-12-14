@@ -169,15 +169,7 @@ struct InstallPreviewView: View {
 							}
 						}
 					} else if await _installationMethod == 1 {
-						if let problem = DevicePairing.problem {
-							throw InstallProblem(message: problem)
-						}
-						// IDeviceKit leaves this flag set after a failed tunnel attempt, then
-						// reports a missing RSD adapter forever: clear it before each install.
-						if HeartbeatManager.shared.isRsd {
-							HeartbeatManager.shared.isRestartInProgress = false
-							RemotePairingPort.apply()
-						}
+						try DevicePairing.prepareInstall()
 						let handler = await InstallationProxy(viewModel: viewModel)
 						try await handler.install(at: packageUrl, suspend: app.identifier == Bundle.main.bundleIdentifier!)
 					}
@@ -284,6 +276,20 @@ struct InstallProblem: LocalizedError {
 				message += "\n" + cause + "\n" + RemotePairingPort.lastDiagnostic
 			}
 			return message
+		}
+		if raw.contains("maximum number of installed apps") {
+			// Free accounts allow 3 apps signed with the account at once, Feather included.
+			// The error lists the installed apps as TEAMID.bundle.id.
+			let pattern = try? NSRegularExpression(pattern: "[A-Z0-9]{10}\\.([A-Za-z0-9.-]*[A-Za-z0-9])")
+			let range = NSRange(raw.startIndex..., in: raw)
+			var installed: [String] = []
+			for match in pattern?.matches(in: raw, range: range) ?? [] {
+				if let id = Range(match.range(at: 1), in: raw).map({ String(raw[$0]) }), !installed.contains(id) {
+					installed.append(id)
+				}
+			}
+			return .localized("A free Apple account allows 3 apps signed with it on this iPhone, Feather included. Delete one of these apps from the Home Screen, then try again:")
+				+ "\n\n" + installed.map { "• " + $0 }.joined(separator: "\n")
 		}
 		if raw.contains("ApplicationVerificationFailed") {
 			return .localized("iOS rejected the app's signature.") + "\n\n" + raw + "\n\n" + SignedAppCheck.report(for: app)
