@@ -53,6 +53,7 @@ final class UpdateManager: ObservableObject {
 			lastCheckedDate = Date()
 		}
 		
+		await GitHubOAuth.shared.refreshIfNeeded()
 		let repositories = await _fetchRepositories(from: sources)
 		updates = _findUpdates(repositories: repositories, localApps: localApps)
 	}

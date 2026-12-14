@@ -169,6 +169,7 @@ struct SourcesAddView: View {
 		guard !repoUrls.isEmpty else { return }
 		
 		Task {
+			await GitHubOAuth.shared.refreshIfNeeded()
 			let fetched = await _concurrentFetchRepositories(from: repoUrls)
 			
 			let dict = Dictionary(fetched, uniquingKeysWith: { first, _ in first })

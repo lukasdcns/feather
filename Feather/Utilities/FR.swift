@@ -163,6 +163,16 @@ enum FR {
 	) {
 		guard let url = URL(string: urlString) else { return }
 		
+		Task {
+			await GitHubOAuth.shared.refreshIfNeeded()
+			_fetchSource(url, competion: competion)
+		}
+	}
+	
+	private static func _fetchSource(
+		_ url: URL,
+		competion: @escaping () -> Void
+	) {
 		NBFetchService().fetch<ASRepository>(from: url) { (result: Result<ASRepository, Error>) in
 			switch result {
 			case .success(let data):

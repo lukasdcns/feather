@@ -15,7 +15,7 @@ Vérification de compilation utilisée partout : `xcodebuild -project Feather.xc
 
 ## 3. Déclencheurs du renouvellement
 
-- [ ] 3.1 Appeler `refreshIfNeeded()` au retour au premier plan, au début de `checkForUpdates`, avant l'ajout d'une source et avant le téléchargement d'une URL GitHub ; vérifier la compilation
+- [x] 3.1 Appeler `refreshIfNeeded()` au retour au premier plan, au début de `checkForUpdates`, avant l'ajout d'une source et avant le téléchargement d'une URL GitHub ; vérifier la compilation
 
 ## 4. Écran
 
