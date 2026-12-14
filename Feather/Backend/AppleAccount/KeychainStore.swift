@@ -3,7 +3,7 @@
 //  Feather
 //
 //  Small wrapper over the Keychain for the Apple ID session (never the password)
-//  and the GitHub token, each under its own service.
+//  and the GitHub session, each under its own service.
 //
 
 import Foundation
