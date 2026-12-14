@@ -9,6 +9,7 @@
 //
 
 import Foundation
+import OSLog
 
 extension Notification.Name {
 	/// Posted on the main queue when the GitHub session is created, renewed or erased.
@@ -127,6 +128,9 @@ actor GitHubOAuth {
 				throw SignInError.invalidResponse
 			}
 
+			#if DEBUG
+			Logger.misc.debug("GitHub sign-in poll: \(response.error ?? "authorized", privacy: .public)")
+			#endif
 			switch response.error {
 			case nil:
 				let session = try await _withRetries { try await self._session(from: response, login: nil) }
