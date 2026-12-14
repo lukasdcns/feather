@@ -26,7 +26,35 @@ public class NBFetchService {
 		}
 	}
 	
+	/// Applied to every request before it is sent (for example to add an `Authorization` header).
+	/// Set once at launch, before any fetch.
+	nonisolated(unsafe) public static var requestModifier: (@Sendable (URLRequest) -> URLRequest)?
+	
+	/// Applied to the new request of every redirect (for example to drop an `Authorization`
+	/// header the new host must not receive). `nil` follows redirects unchanged.
+	/// Set once at launch, before any fetch.
+	nonisolated(unsafe) public static var redirectModifier: (@Sendable (URLRequest) -> URLRequest)?
+	
+	private static let _session = URLSession(
+		configuration: .default,
+		delegate: _RedirectDelegate(),
+		delegateQueue: nil
+	)
+	
 	public init() {}
+}
+
+// MARK: - Redirects
+private final class _RedirectDelegate: NSObject, URLSessionTaskDelegate {
+	func urlSession(
+		_ session: URLSession,
+		task: URLSessionTask,
+		willPerformHTTPRedirection response: HTTPURLResponse,
+		newRequest request: URLRequest,
+		completionHandler: @escaping (URLRequest?) -> Void
+	) {
+		completionHandler(NBFetchService.redirectModifier?(request) ?? request)
+	}
 }
 
 // MARK: - Class extension: fetch
@@ -48,7 +76,12 @@ extension NBFetchService {
 		completion: @escaping (Result<T, Error>) -> Void
 	) {
 		DispatchQueue.global(qos: .userInitiated).async {
-			let task = URLSession.shared.dataTask(with: url) { data, response, error in
+			var request = URLRequest(url: url)
+			if let modifier = NBFetchService.requestModifier {
+				request = modifier(request)
+			}
+			
+			let task = NBFetchService._session.dataTask(with: request) { data, response, error in
 				if let error = error {
 					completion(.failure(NBFetchServiceError.networkError(error)))
 					return

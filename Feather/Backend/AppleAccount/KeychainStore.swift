@@ -2,19 +2,20 @@
 //  KeychainStore.swift
 //  Feather
 //
-//  Small wrapper over the Keychain for the Apple ID session (never the password).
+//  Small wrapper over the Keychain for the Apple ID session (never the password)
+//  and the GitHub token, each under its own service.
 //
 
 import Foundation
 import Security
 
 enum KeychainStore {
-	private static let _service = "Feather.AppleAccount"
+	static let defaultService = "Feather.AppleAccount"
 
-	static func set(_ data: Data, for key: String) {
+	static func set(_ data: Data, for key: String, service: String = defaultService) {
 		let query: [String: Any] = [
 			kSecClass as String: kSecClassGenericPassword,
-			kSecAttrService as String: _service,
+			kSecAttrService as String: service,
 			kSecAttrAccount as String: key,
 		]
 		SecItemDelete(query as CFDictionary)
@@ -25,10 +26,10 @@ enum KeychainStore {
 		SecItemAdd(attributes as CFDictionary, nil)
 	}
 
-	static func data(for key: String) -> Data? {
+	static func data(for key: String, service: String = defaultService) -> Data? {
 		let query: [String: Any] = [
 			kSecClass as String: kSecClassGenericPassword,
-			kSecAttrService as String: _service,
+			kSecAttrService as String: service,
 			kSecAttrAccount as String: key,
 			kSecReturnData as String: true,
 			kSecMatchLimit as String: kSecMatchLimitOne,
@@ -38,10 +39,10 @@ enum KeychainStore {
 		return result as? Data
 	}
 
-	static func remove(_ key: String) {
+	static func remove(_ key: String, service: String = defaultService) {
 		let query: [String: Any] = [
 			kSecClass as String: kSecClassGenericPassword,
-			kSecAttrService as String: _service,
+			kSecAttrService as String: service,
 			kSecAttrAccount as String: key,
 		]
 		SecItemDelete(query as CFDictionary)

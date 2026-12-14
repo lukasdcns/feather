@@ -16770,6 +16770,12 @@
             "value" : "Guardar"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrer"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22802,6 +22808,91 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Un compte Apple gratuit permet 3 apps signées avec lui sur cet iPhone, Feather compris. Supprime une de ces apps de l'écran d'accueil, puis réessaie :"
+          }
+        }
+      }
+    },
+    "Personal Access Token" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personal Access Token"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Token d'accès personnel"
+          }
+        }
+      }
+    },
+    "Token saved" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Token saved"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Token enregistré"
+          }
+        }
+      }
+    },
+    "No token" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No token"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun token"
+          }
+        }
+      }
+    },
+    "Paste a token" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paste a token"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colle un token"
+          }
+        }
+      }
+    },
+    "Feather sends this token only to api.github.com and raw.githubusercontent.com, to read private sources and download their apps. Create a fine-grained token, read-only (Contents: read), limited to the repository." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feather sends this token only to api.github.com and raw.githubusercontent.com, to read private sources and download their apps. Create a fine-grained token, read-only (Contents: read), limited to the repository."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feather n'envoie ce token qu'à api.github.com et raw.githubusercontent.com, pour lire les sources privées et télécharger leurs apps. Crée un token fine-grained, en lecture seule (Contents: read), limité au dépôt."
           }
         }
       }

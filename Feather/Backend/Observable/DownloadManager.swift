@@ -9,6 +9,7 @@ import Foundation
 import Combine
 import UIKit.UIImpactFeedbackGenerator
 import BackgroundTasks
+import OSLog
 
 class Download: Identifiable, @unchecked Sendable {
 	@Published var progress: Double = 0.0
@@ -89,7 +90,7 @@ class DownloadManager: NSObject, ObservableObject {
 		
 		let download = Download(id: id, url: url, sourceProvenance: sourceProvenance)
 		
-		let task = _session.downloadTask(with: url)
+		let task = _session.downloadTask(with: GitHubAuth.authorize(URLRequest(url: url)))
 		download.task = task
 		task.resume()
 		
@@ -130,7 +131,7 @@ class DownloadManager: NSObject, ObservableObject {
 			_updateBackgroundAudioState()
 			#endif
 		} else if let url = download.task?.originalRequest?.url {
-			let task = _session.downloadTask(with: url)
+			let task = _session.downloadTask(with: GitHubAuth.authorize(URLRequest(url: url)))
 			download.task = task
 			task.resume()
 			
@@ -208,7 +209,14 @@ extension DownloadManager: URLSessionDownloadDelegate {
 			try FileManager.default.createDirectoryIfNeeded(at: customTempDir)
 			
 			// Use the server-suggested filename if available, otherwise fallback
-			let suggestedFileName = downloadTask.response?.suggestedFilename ?? download.fileName
+			var suggestedFileName = downloadTask.response?.suggestedFilename ?? download.fileName
+			// A GitHub release asset read through the API ends with its numeric id, without an extension.
+			if
+				(suggestedFileName as NSString).pathExtension.isEmpty,
+				GitHubAuth.isReleaseAsset(downloadTask.originalRequest?.url)
+			{
+				suggestedFileName += ".ipa"
+			}
 			let destinationURL = customTempDir.appendingPathComponent(suggestedFileName)
 			
 			try FileManager.default.removeFileIfNeeded(at: destinationURL)
@@ -218,6 +226,21 @@ extension DownloadManager: URLSessionDownloadDelegate {
 		} catch {
 			print("Error handling downloaded file: \(error.localizedDescription)")
 		}
+	}
+	
+	func urlSession(
+		_ session: URLSession,
+		task: URLSessionTask,
+		willPerformHTTPRedirection response: HTTPURLResponse,
+		newRequest request: URLRequest,
+		completionHandler: @escaping (URLRequest?) -> Void
+	) {
+		// Never carry the token past a redirect, unless the new host is a GitHub host allowed to receive it.
+		let redirected = GitHubAuth.reauthorize(request)
+		#if DEBUG
+		Logger.misc.debug("Download redirected to \(redirected.url?.host ?? "?", privacy: .public), Authorization header: \(redirected.value(forHTTPHeaderField: "Authorization") != nil ? "present" : "absent", privacy: .public)")
+		#endif
+		completionHandler(redirected)
 	}
 	
 	func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64, totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64) {
