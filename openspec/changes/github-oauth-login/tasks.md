@@ -4,7 +4,7 @@ Vérification de compilation utilisée partout : `xcodebuild -project Feather.xc
 
 ## 1. GitHub App (owner)
 
-- [ ] 1.1 Owner : sur github.com > Settings > Developer settings > GitHub Apps > New GitHub App, créer l'app (nom libre, Homepage URL du fork, Webhook désactivé, device flow activé, Repository permissions > Contents : Read-only, « Only on this account ») puis l'installer sur `lukasdcns/chilliptv` seulement ; donner le Client ID
+- [x] 1.1 Owner : sur github.com > Settings > Developer settings > GitHub Apps > New GitHub App, créer l'app (nom libre, Homepage URL du fork, Webhook désactivé, device flow activé, Repository permissions > Contents : Read-only, « Only on this account ») puis l'installer sur `lukasdcns/chilliptv` seulement ; donner le Client ID
 
 ## 2. Session et device flow
 
