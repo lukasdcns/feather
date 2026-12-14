@@ -8,7 +8,7 @@ Vérification de compilation utilisée partout : `xcodebuild -project Feather.xc
 
 ## 2. Session et device flow
 
-- [ ] 2.1 Créer `GitHubSession` et sa lecture / écriture / suppression dans le Keychain ; vérifier la compilation
+- [x] 2.1 Créer `GitHubSession` et sa lecture / écriture / suppression dans le Keychain ; vérifier la compilation
 - [ ] 2.2 Créer `actor GitHubOAuth` : demande du code, attente (intervalle, `slow_down`, `expired_token`, `access_denied`, annulation), lecture du login ; vérifier la compilation
 - [ ] 2.3 Ajouter `refreshIfNeeded()` (seuil 30 min, sérialisé, effacement de la session sur erreur OAuth, conservation sur erreur réseau) ; vérifier la compilation
 - [ ] 2.4 Faire renvoyer à `GitHubAuth.token` l'accès de la session non échu, sinon `nil` ; retirer le token collé (fonctions et clé `token`, effacée au lancement) ; vérifier la compilation
