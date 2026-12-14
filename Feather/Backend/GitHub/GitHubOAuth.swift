@@ -19,7 +19,7 @@ actor GitHubOAuth {
 	static let shared = GitHubOAuth()
 
 	/// The public Client ID of the owner's GitHub App (not a secret).
-	static let clientID = "GITHUB_APP_CLIENT_ID"
+	static let clientID = "Iv23lijWyWOZ3PeKt2mn"
 
 	private static let _deviceCodeURL = URL(string: "https://github.com/login/device/code")!
 	private static let _tokenURL = URL(string: "https://github.com/login/oauth/access_token")!
