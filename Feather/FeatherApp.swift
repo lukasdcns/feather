@@ -16,6 +16,7 @@ import UserNotifications
 @main
 struct FeatherApp: App {
 	@UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+	@Environment(\.scenePhase) private var _scenePhase
 	
 	let heartbeat = HeartbeatManager.shared
 	
@@ -42,6 +43,10 @@ struct FeatherApp: App {
 					.transition(.move(edge: .top).combined(with: .opacity))
 			}
 			.animation(.smooth, value: downloadManager.manualDownloads.description)
+			.onChange(of: _scenePhase) { phase in
+				guard phase == .active else { return }
+				Task { await GitHubOAuth.shared.refreshIfNeeded() }
+			}
 			.onReceive(NotificationCenter.default.publisher(for: .heartbeatInvalidHost)) { _ in
 				DispatchQueue.main.async {
 					UIAlertController.showAlertWithOk(
@@ -176,6 +181,7 @@ class AppDelegate: NSObject, UIApplicationDelegate {
 		_createPipeline()
 		NBFetchService.requestModifier = { GitHubAuth.authorize($0) }
 		NBFetchService.redirectModifier = { GitHubAuth.reauthorize($0) }
+		GitHubAuth.removeLegacyToken()
 		_createDocumentsDirectories()
 		ResetView.clearWorkCache()
 		_addDefaultCertificates()

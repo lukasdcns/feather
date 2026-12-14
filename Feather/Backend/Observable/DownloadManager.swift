@@ -90,9 +90,19 @@ class DownloadManager: NSObject, ObservableObject {
 		
 		let download = Download(id: id, url: url, sourceProvenance: sourceProvenance)
 		
-		let task = _session.downloadTask(with: GitHubAuth.authorize(URLRequest(url: url)))
-		download.task = task
-		task.resume()
+		if GitHubAuth.isAllowed(url) {
+			// Renew the GitHub access first; the task starts once it is done,
+			// unless the download was cancelled meanwhile.
+			Task {
+				await GitHubOAuth.shared.refreshIfNeeded()
+				await MainActor.run {
+					guard self.downloads.contains(where: { $0 === download }) else { return }
+					self._startTask(for: download, url: url)
+				}
+			}
+		} else {
+			_startTask(for: download, url: url)
+		}
 		
 		downloads.append(download)
 		
@@ -105,6 +115,12 @@ class DownloadManager: NSObject, ObservableObject {
 		#endif
 		
 		return download
+	}
+	
+	private func _startTask(for download: Download, url: URL) {
+		let task = _session.downloadTask(with: GitHubAuth.authorize(URLRequest(url: url)))
+		download.task = task
+		task.resume()
 	}
 	
 	func startArchive(

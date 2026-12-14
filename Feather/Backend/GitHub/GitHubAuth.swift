@@ -2,42 +2,35 @@
 //  GitHubAuth.swift
 //  Feather
 //
-//  GitHub personal access token, kept in the Keychain, and the single rule
-//  deciding which requests receive it: https requests to api.github.com and
+//  The access token of the GitHub session, and the single rule deciding which
+//  requests receive it: https requests to api.github.com and
 //  raw.githubusercontent.com only. The token value is never logged.
 //
 
 import Foundation
 
 enum GitHubAuth {
-	private static let _service = "Feather.GitHub"
-	private static let _key = "token"
 	/// Exact hosts, never a suffix: other *.githubusercontent.com hosts serve user content.
 	private static let _allowedHosts: Set<String> = ["api.github.com", "raw.githubusercontent.com"]
 
 	// MARK: Token
 
+	/// The access token of the GitHub session while it has not expired, otherwise nil.
+	/// Renewal happens beforehand, in `GitHubOAuth.refreshIfNeeded()`.
 	static var token: String? {
 		guard
-			let data = KeychainStore.data(for: _key, service: _service),
-			let token = String(data: data, encoding: .utf8),
-			!token.isEmpty
+			let session = GitHubSession.load(),
+			session.accessExpiry > Date(),
+			!session.accessToken.isEmpty
 		else {
 			return nil
 		}
-		return token
+		return session.accessToken
 	}
 
-	static var hasToken: Bool { token != nil }
-
-	static func setToken(_ token: String) {
-		let trimmed = token.trimmingCharacters(in: .whitespacesAndNewlines)
-		guard !trimmed.isEmpty else { return }
-		KeychainStore.set(Data(trimmed.utf8), for: _key, service: _service)
-	}
-
-	static func removeToken() {
-		KeychainStore.remove(_key, service: _service)
+	/// Erases the token pasted by hand in earlier versions (`Feather.GitHub` / `token`).
+	static func removeLegacyToken() {
+		KeychainStore.remove("token", service: "Feather.GitHub")
 	}
 
 	// MARK: Requests

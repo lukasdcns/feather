@@ -22812,87 +22812,257 @@
         }
       }
     },
-    "Personal Access Token" : {
+    "GitHub Account" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Personal Access Token"
+            "value" : "GitHub Account"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Token d'accès personnel"
+            "value" : "Compte GitHub"
           }
         }
       }
     },
-    "Token saved" : {
+    "Signed in as %@" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Token saved"
+            "value" : "Signed in as %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Token enregistré"
+            "value" : "Connecté en tant que %@"
           }
         }
       }
     },
-    "No token" : {
+    "Manage access on github.com" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No token"
+            "value" : "Manage access on github.com"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aucun token"
+            "value" : "Gérer l'accès sur github.com"
           }
         }
       }
     },
-    "Paste a token" : {
+    "Your GitHub session has ended. Sign in again." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Paste a token"
+            "value" : "Your GitHub session has ended. Sign in again."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Colle un token"
+            "value" : "Ta session GitHub a pris fin. Reconnecte-toi."
           }
         }
       }
     },
-    "Feather sends this token only to api.github.com and raw.githubusercontent.com, to read private sources and download their apps. Create a fine-grained token, read-only (Contents: read), limited to the repository." : {
+    "Sign in to GitHub" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Feather sends this token only to api.github.com and raw.githubusercontent.com, to read private sources and download their apps. Create a fine-grained token, read-only (Contents: read), limited to the repository."
+            "value" : "Sign in to GitHub"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Feather n'envoie ce token qu'à api.github.com et raw.githubusercontent.com, pour lire les sources privées et télécharger leurs apps. Crée un token fine-grained, en lecture seule (Contents: read), limité au dépôt."
+            "value" : "Se connecter à GitHub"
+          }
+        }
+      }
+    },
+    "Feather sends the GitHub access only to api.github.com and raw.githubusercontent.com, to read private sources and download their apps. Signing out erases it from this device; to revoke it, open github.com > Settings > Applications." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feather sends the GitHub access only to api.github.com and raw.githubusercontent.com, to read private sources and download their apps. Signing out erases it from this device; to revoke it, open github.com > Settings > Applications."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feather n'envoie l'accès GitHub qu'à api.github.com et raw.githubusercontent.com, pour lire les sources privées et télécharger leurs apps. Se déconnecter l'efface de cet appareil ; pour le révoquer, ouvre github.com > Settings > Applications."
+          }
+        }
+      }
+    },
+    "Enter this code on GitHub" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter this code on GitHub"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entre ce code sur GitHub"
+          }
+        }
+      }
+    },
+    "Copy and Open GitHub" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy and Open GitHub"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier et ouvrir GitHub"
+          }
+        }
+      }
+    },
+    "Waiting for authorization…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting for authorization…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En attente de l'autorisation…"
+          }
+        }
+      }
+    },
+    "Try Again" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try Again"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réessayer"
+          }
+        }
+      }
+    },
+    "Access was denied on GitHub." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Access was denied on GitHub."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'accès a été refusé sur GitHub."
+          }
+        }
+      }
+    },
+    "The code expired." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The code expired."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le code a expiré."
+          }
+        }
+      }
+    },
+    "The device flow is not enabled for this GitHub App." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The device flow is not enabled for this GitHub App."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le device flow n'est pas activé pour cette GitHub App."
+          }
+        }
+      }
+    },
+    "GitHub refused the sign-in (%@)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub refused the sign-in (%@)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub a refusé la connexion (%@)."
+          }
+        }
+      }
+    },
+    "GitHub sent an unexpected response." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub sent an unexpected response."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub a envoyé une réponse inattendue."
           }
         }
       }
