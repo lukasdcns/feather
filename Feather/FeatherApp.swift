@@ -10,6 +10,7 @@ import Nuke
 import IDeviceSwift
 import OSLog
 import NimbleViews
+import NimbleJSON
 import UserNotifications
 
 @main
@@ -173,6 +174,7 @@ class AppDelegate: NSObject, UIApplicationDelegate {
 		didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
 	) -> Bool {
 		_createPipeline()
+		NBFetchService.requestModifier = { GitHubAuth.authorize($0) }
 		_createDocumentsDirectories()
 		ResetView.clearWorkCache()
 		_addDefaultCertificates()
