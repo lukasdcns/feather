@@ -111,18 +111,25 @@ actor GitHubOAuth {
 			try await Task.sleep(nanoseconds: UInt64(interval) * 1_000_000_000)
 			guard Date() < deadline else { throw SignInError.expired }
 
-			let data = try await _post(Self._tokenURL, [
-				"client_id": Self.clientID,
-				"device_code": code.deviceCode,
-				"grant_type": "urn:ietf:params:oauth:grant-type:device_code",
-			])
+			let data: Data
+			do {
+				data = try await _post(Self._tokenURL, [
+					"client_id": Self.clientID,
+					"device_code": code.deviceCode,
+					"grant_type": "urn:ietf:params:oauth:grant-type:device_code",
+				])
+			} catch let error as URLError where Self._isTransient(error) {
+				// iOS drops requests in flight while Feather is in the background (the user
+				// is on github.com in Safari): ask again at the next interval.
+				continue
+			}
 			guard let response = try? Self._decoder.decode(_TokenResponse.self, from: data) else {
 				throw SignInError.invalidResponse
 			}
 
 			switch response.error {
 			case nil:
-				let session = try await _session(from: response, login: nil)
+				let session = try await _withRetries { try await self._session(from: response, login: nil) }
 				session.save()
 				Self.needsReconnect = false
 				Self._postChange()
@@ -278,6 +285,26 @@ actor GitHubOAuth {
 			throw SignInError.invalidResponse
 		}
 		return user.login
+	}
+
+	/// Network failures worth trying again: the connection dropped, timed out or is
+	/// briefly offline, as when iOS suspends Feather during a request.
+	private static func _isTransient(_ error: URLError) -> Bool {
+		[.networkConnectionLost, .timedOut, .notConnectedToInternet, .cannotConnectToHost, .dnsLookupFailed]
+			.contains(error.code)
+	}
+
+	/// Runs `body`, trying again up to twice, a second apart, on a transient network failure.
+	private func _withRetries<T>(_ body: () async throws -> T) async throws -> T {
+		var attempt = 0
+		while true {
+			do {
+				return try await body()
+			} catch let error as URLError where Self._isTransient(error) && attempt < 2 {
+				attempt += 1
+				try await Task.sleep(nanoseconds: 1_000_000_000)
+			}
+		}
 	}
 
 	/// A form-encoded POST that asks for a JSON answer.
