@@ -19,7 +19,7 @@ Vérification de compilation utilisée partout : `xcodebuild -project Feather.xc
 
 ## 4. Écran
 
-- [ ] 4.1 Remplacer la section du token collé de `GitHubView` par la section « Compte GitHub » et la feuille de connexion, chaînes FR dans `Localizable.xcstrings` (ajout en fin de fichier, sans tri) ; vérifier la compilation
+- [x] 4.1 Remplacer la section du token collé de `GitHubView` par la section « Compte GitHub » et la feuille de connexion, chaînes FR dans `Localizable.xcstrings` (ajout en fin de fichier, sans tri) ; vérifier la compilation
 - [ ] 4.2 Vérifier sur l'iPhone : connexion par code, login affiché, annulation, refus sur github.com, déconnexion
 
 ## 5. Bout en bout
