@@ -175,6 +175,7 @@ class AppDelegate: NSObject, UIApplicationDelegate {
 	) -> Bool {
 		_createPipeline()
 		NBFetchService.requestModifier = { GitHubAuth.authorize($0) }
+		NBFetchService.redirectModifier = { GitHubAuth.reauthorize($0) }
 		_createDocumentsDirectories()
 		ResetView.clearWorkCache()
 		_addDefaultCertificates()
