@@ -6,6 +6,7 @@
 //  on github.com, see the account, sign out. No token is ever shown.
 //
 
+import SafariServices
 import SwiftUI
 import NimbleViews
 
@@ -69,6 +70,9 @@ struct GitHubSignInView: View {
 
 	@State private var _state: _State = .requesting
 	@State private var _attempt = 0
+	/// github.com opens inside Feather, so Feather stays in the foreground and keeps
+	/// waiting: in Safari, iOS suspends it and drops the request in flight.
+	@State private var _isGitHubPresented = false
 
 	// MARK: Body
 	var body: some View {
@@ -89,8 +93,12 @@ struct GitHubSignInView: View {
 							.padding(.vertical, 8)
 						Button(.localized("Copy and Open GitHub"), systemImage: "arrow.up.forward.app") {
 							UIPasteboard.general.string = code.userCode
-							UIApplication.shared.open(code.verificationURI)
+							_isGitHubPresented = true
 						}
+					}
+					.sheet(isPresented: $_isGitHubPresented) {
+						GitHubSafariView(url: code.verificationURI)
+							.ignoresSafeArea()
 					}
 					Section {
 						HStack(spacing: 8) {
@@ -123,6 +131,7 @@ struct GitHubSignInView: View {
 			let code = try await GitHubOAuth.shared.startDeviceFlow()
 			_state = .waiting(code)
 			_ = try await GitHubOAuth.shared.poll(code)
+			_isGitHubPresented = false
 			_dismiss()
 		} catch is CancellationError {
 			// Cancelled in Feather: stay signed out, no message.
@@ -132,4 +141,16 @@ struct GitHubSignInView: View {
 			_state = .failed(error.localizedDescription)
 		}
 	}
+}
+
+// MARK: - Safari
+/// github.com shown inside Feather.
+struct GitHubSafariView: UIViewControllerRepresentable {
+	let url: URL
+
+	func makeUIViewController(context: Context) -> SFSafariViewController {
+		SFSafariViewController(url: url)
+	}
+
+	func updateUIViewController(_ controller: SFSafariViewController, context: Context) {}
 }
