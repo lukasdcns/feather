@@ -143,6 +143,73 @@ actor GitHubOAuth {
 		}
 	}
 
+	// MARK: Refresh
+
+	/// Renew the access when it expires within this delay.
+	private static let _refreshMargin: TimeInterval = 30 * 60
+
+	/// The renewal in progress. The actor is reentrant across `await`, so this
+	/// task, not the actor alone, keeps a single renewal at a time: a refresh
+	/// token works once, two renewals at once would sign the user out.
+	private var _refreshTask: Task<Void, Never>?
+
+	/// Renews the access when it expires within 30 minutes. A refusal from GitHub
+	/// erases the session and asks to sign in again; a network error keeps it
+	/// for the next attempt.
+	func refreshIfNeeded() async {
+		if let task = _refreshTask {
+			await task.value
+			return
+		}
+		guard
+			let session = GitHubSession.load(),
+			session.accessExpiry.timeIntervalSinceNow < Self._refreshMargin
+		else {
+			return
+		}
+
+		let task = Task { await _refresh(session) }
+		_refreshTask = task
+		await task.value
+		_refreshTask = nil
+	}
+
+	private func _refresh(_ session: GitHubSession) async {
+		guard !session.refreshToken.isEmpty, session.refreshExpiry > Date() else {
+			_requireReconnect()
+			return
+		}
+
+		let data: Data
+		do {
+			data = try await _post(Self._tokenURL, [
+				"client_id": Self.clientID,
+				"grant_type": "refresh_token",
+				"refresh_token": session.refreshToken,
+			])
+		} catch {
+			return // network error: keep the session
+		}
+		guard let response = try? Self._decoder.decode(_TokenResponse.self, from: data) else {
+			return // not an OAuth answer (outage page...): keep the session
+		}
+		// Signed out or signed in again while the request was in flight: drop this answer.
+		guard GitHubSession.load()?.refreshToken == session.refreshToken else { return }
+
+		guard response.error == nil, let renewed = try? await _session(from: response, login: session.login) else {
+			_requireReconnect()
+			return
+		}
+		renewed.save()
+		Self._postChange()
+	}
+
+	private func _requireReconnect() {
+		GitHubSession.remove()
+		Self.needsReconnect = true
+		Self._postChange()
+	}
+
 	/// Erases the session from this device. The authorization stays on github.com.
 	func signOut() {
 		GitHubSession.remove()
